@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay Gupta | IIT Bombay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --surface: #161e2e;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --surface: #f1f5f9;
+            --text: #12192b;
+            --text-muted: #6e85a5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        header {
+            border-bottom: 1px solid var(--surface);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg);
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.2rem;
+        }
+
+        .theme-btn:hover {
+            color: var(--text);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .profile {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            padding: 3.5rem 0 2.5rem;
+            border-bottom: 1px solid var(--surface);
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 1px solid var(--surface);
+            flex-shrink: 0;
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-title {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .socials a {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .socials a:hover {
+            color: var(--text);
+        }
+
+        section {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--surface);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border-radius: 6px;
+            padding: 1.25rem;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background-color: var(--bg);
+            color: var(--text-muted);
+            padding: 0.28rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .list-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.2rem;
+        }
+
+        .list-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .list-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .list-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .list-detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .courses-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .courses-list li {
+            background: var(--surface);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .list-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="nav-brand">Jay Gupta</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#research">Skills</a></li>
+                <li><a href="#courses">Coursework</a></li>
+                <li><a href="#education">Education</a></li>
+                <li>
+                    <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="profile" id="about">
+            <img src="https://drive.google.com/thumbnail?id=1loYzIY_Yfq4FEmHIpqp3GUCh2bxaBlBI&sz=w1000" class="profile-img">
+            <div class="profile-info">
+                <h1>Jay Gupta</h1>
+                <div class="profile-title">M.S. Student in CSE @ IIT Bombay</div>
+                <p class="profile-bio">
+                    Focusing on high-performance computing, GPU acceleration, and low-level system optimizations. Interested in Systems ML research and bridging machine learning frameworks with underlying hardware architectures.
+                </p>
+                <div class="socials">
+                    <a href="mailto:26m2101@iitb.ac.in" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://github.com/jaygupta33" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/jay-gupta-1a7539251?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <section id="research">
+            <h2>Technical Stack & Research Focus</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Systems & Kernel Development</h3>
+                    <p>Writing high-efficiency kernels and systems optimization for machine learning workloads.</p>
+                    <div class="tags">
+                        <span class="tag">C++</span>
+                        <span class="tag">Linux Kernel</span>
+                        <span class="tag">CUDA</span>
+                        <span class="tag">Triton</span>
+                        <span class="tag">GPU Optimization</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Application Development</h3>
+                    <p>Experience in full-stack engineering and mobile application architecture.</p>
+                    <div class="tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Android Studio</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="courses">
+            <h2>Current Coursework</h2>
+            <ul class="courses-list">
+                <li>
+                    <strong>Advanced Computer Architecture</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">IIT Bombay</div>
+                </li>
+                <li>
+                    <strong>Foundations of Machine Learning</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">IIT Bombay</div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            
+            <div class="list-item">
+                <div class="list-header">
+                    <div class="list-title">M.S. in Computer Science</div>
+                    <div class="list-date">Present</div>
+                </div>
+                <div class="list-subtitle">Indian Institute of Technology, Bombay</div>
+                <div class="list-detail">Stream: Computing Systems (CS)</div>
+            </div>
+
+            <div class="list-item">
+                <div class="list-header">
+                    <div class="list-title">Bachelor of Technology (B.Tech) in CSE</div>
+                    <div class="list-date">2022 — 2026</div>
+                </div>
+                <div class="list-subtitle">Manipal University Jaipur</div>
+                <div class="list-detail">GPA: 8.8 / 10.0</div>
+            </div>
+
+            <div class="list-item">
+                <div class="list-header">
+                    <div class="list-title">Senior Secondary Education (12th Grade)</div>
+                    <div class="list-date">2022</div>
+                </div>
+                <div class="list-subtitle">Morning Star High School</div>
+                <div class="list-detail">Score: 94.8%</div>
+            </div>
+
+            <div class="list-item">
+                <div class="list-header">
+                    <div class="list-title">Secondary Education (10th Grade)</div>
+                    <div class="list-date">2020</div>
+                </div>
+                <div class="list-subtitle">St. Joseph's Convent School</div>
+                <div class="list-detail">Score: 96.0%</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Jay Gupta · Department of Computer Science & Engineering, IIT Bombay</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            icon.className = theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+    </script>
+</body>
+</html>
