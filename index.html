@@ -251,7 +251,7 @@
         .courses-list {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 0.8rem;
         }
 
@@ -278,7 +278,8 @@
                 align-items: center;
             }
             
-            .grid-2 {
+            .grid-2,
+            .courses-list {
                 grid-template-columns: 1fr;
             }
 
@@ -362,6 +363,14 @@
                 </li>
                 <li>
                     <strong>Foundations of Machine Learning</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">IIT Bombay</div>
+                </li>
+                <li>
+                    <strong>R&D-Optimizing LLM Infrastructure(Bharat Gen)</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">IIT Bombay</div>
+                </li>
+                <li>
+                    <strong>Software Lab</strong>
                     <div style="font-size: 0.8rem; color: var(--text-muted);">IIT Bombay</div>
                 </li>
             </ul>
