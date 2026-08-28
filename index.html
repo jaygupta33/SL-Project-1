@@ -12,16 +12,20 @@
     <style>
         :root {
             --bg: #0b0f19;
-            --surface: #161e2e;
+            --surface: #141c2e;
+            --border: #1e293b;
             --text: #f8fafc;
             --text-muted: #94a3b8;
+            --accent: #38bdf8;
         }
 
         [data-theme="light"] {
             --bg: #ffffff;
-            --surface: #f1f5f9;
-            --text: #12192b;
-            --text-muted: #6e85a5;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --accent: #0284c7;
         }
 
         * {
@@ -41,15 +45,15 @@
         a {
             color: var(--text-muted);
             text-decoration: none;
+            transition: color 0.15s ease;
         }
 
         a:hover {
             color: var(--text);
-            text-decoration: underline;
         }
 
         header {
-            border-bottom: 1px solid var(--surface);
+            border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             background-color: var(--bg);
@@ -57,7 +61,7 @@
         }
 
         nav {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 1rem 1.5rem;
             display: flex;
@@ -66,7 +70,7 @@
         }
 
         .nav-brand {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text);
             font-size: 1rem;
         }
@@ -79,13 +83,8 @@
             font-size: 0.9rem;
         }
 
-        .nav-links a {
-            color: var(--text-muted);
-        }
-
         .nav-links a:hover {
-            color: var(--text);
-            text-decoration: none;
+            color: var(--accent);
         }
 
         .theme-btn {
@@ -95,6 +94,7 @@
             cursor: pointer;
             font-size: 1rem;
             padding: 0.2rem;
+            transition: color 0.15s ease;
         }
 
         .theme-btn:hover {
@@ -102,7 +102,7 @@
         }
 
         main {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 0 1.5rem;
         }
@@ -112,15 +112,15 @@
             gap: 2.5rem;
             align-items: center;
             padding: 3.5rem 0 2.5rem;
-            border-bottom: 1px solid var(--surface);
+            border-bottom: 1px solid var(--border);
         }
 
         .profile-img {
-            width: 140px;
-            height: 140px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
-            object-fit: contain;
-            border: 1px solid var(--surface);
+            object-fit: cover;
+            border: 2px solid var(--border);
             flex-shrink: 0;
         }
 
@@ -128,12 +128,14 @@
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 0.2rem;
+            letter-spacing: -0.02em;
         }
 
         .profile-title {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
         }
 
         .profile-bio {
@@ -144,7 +146,7 @@
 
         .socials {
             display: flex;
-            gap: 1rem;
+            gap: 1.2rem;
         }
 
         .socials a {
@@ -153,12 +155,12 @@
         }
 
         .socials a:hover {
-            color: var(--text);
+            color: var(--accent);
         }
 
         section {
             padding: 2.5rem 0;
-            border-bottom: 1px solid var(--surface);
+            border-bottom: 1px solid var(--border);
         }
 
         section:last-of-type {
@@ -166,30 +168,36 @@
         }
 
         h2 {
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 0.9rem;
+            font-weight: 700;
             margin-bottom: 1.5rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             color: var(--text-muted);
         }
 
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
+            gap: 1.2rem;
         }
 
         .card {
             background-color: var(--surface);
-            border-radius: 6px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             padding: 1.25rem;
+            transition: border-color 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
         }
 
         .card h3 {
             font-size: 1rem;
             font-weight: 600;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
 
         .card p {
@@ -207,13 +215,43 @@
         .tag {
             font-size: 0.75rem;
             background-color: var(--bg);
+            border: 1px solid var(--border);
             color: var(--text-muted);
-            padding: 0.28rem 0.6rem;
+            padding: 0.2rem 0.55rem;
             border-radius: 4px;
         }
 
+        .courses-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .courses-list li {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            transition: border-color 0.15s ease;
+        }
+
+        .courses-list li:hover {
+            border-color: var(--accent);
+        }
+
+        .courses-list li strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
         .list-item {
+            position: relative;
+            padding-left: 1.2rem;
             margin-bottom: 1.5rem;
+            border-left: 2px solid var(--border);
         }
 
         .list-item:last-child {
@@ -240,7 +278,7 @@
         .list-subtitle {
             color: var(--text-muted);
             font-size: 0.9rem;
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.2rem;
         }
 
         .list-detail {
@@ -248,22 +286,8 @@
             color: var(--text-muted);
         }
 
-        .courses-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.8rem;
-        }
-
-        .courses-list li {
-            background: var(--surface);
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-        }
-
         footer {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 2rem 1.5rem 0;
             font-size: 0.85rem;
@@ -311,7 +335,7 @@
 
     <main>
         <div class="profile" id="about">
-            <img src="https://drive.google.com/thumbnail?id=1loYzIY_Yfq4FEmHIpqp3GUCh2bxaBlBI&sz=w1000" class="profile-img">
+            <img src="https://drive.google.com/thumbnail?id=1loYzIY_Yfq4FEmHIpqp3GUCh2bxaBlBI&sz=w1000" class="profile-img" alt="Jay Gupta Profile Picture">
             <div class="profile-info">
                 <h1>Jay Gupta</h1>
                 <div class="profile-title">M.S. Student in CSE @ IIT Bombay</div>
@@ -366,7 +390,7 @@
                     <div style="font-size: 0.8rem; color: var(--text-muted);">IIT Bombay</div>
                 </li>
                 <li>
-                    <strong>R&D-Optimizing LLM Infrastructure(Bharat Gen)</strong>
+                    <strong>R&D-Optimizing LLM Infrastructure (Bharat Gen)</strong>
                     <div style="font-size: 0.8rem; color: var(--text-muted);">IIT Bombay</div>
                 </li>
                 <li>
